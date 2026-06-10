@@ -1,0 +1,77 @@
+\newpage
+\section{Spécification du projet}
+\label{sec:specification}
+
+\paragraph{} Nous avons présenté l'objectif du projet dans la section \ref{sec:introduction}. Dans cette section, nous présentons la spécification de notre logiciel réalisé. Ceci correspond principalement au document de spécification du projet (cahier des charges).
+
+\subsection{Notions de base et contraintes du projet}
+\label{sec:spec1}
+
+\subsubsection{Fonctionnement général du logiciel}
+
+\paragraph{}En ce qui concerne le fonctionnement général du logiciel, de nombreux aspects sont à décrire. Certaines sont liées à l'ergonomie du jeu / type de jeu et d'autres à l'expérience utilisateur.
+En effet, l’utilisateur devra pouvoir naviguer dans le menu de manière fluide afin de pouvoir sélectionner une nouvelle partie ou alors continuer sa partie précédente. Ensuite il devra sélectionner une des 3 classes du jeu en fonction de ses préférences : force (plus de vie), intelligence (plus de mana), agilité (moins de chance d’être touché par un ennemi). Une fois cette sélection finie, le joueur devra pouvoir se déplacer sans encombre dans les différents donjons. Dans ces donjons l’utilisateur devra combattre des ennemis et des boss. Pour ce faire, le joueur sera muni d’une attaque classique ainsi que plusieurs habilités qui seront différentes en fonction du type de classe sélectionné au début de sa partie. Les ennemis, eux, devront avoir un comportement agressif, c'est-à-dire qu'ils devront attaquer le joueur quand il arrive dans un certain périmètre ou lorsqu'il réalise une certaine action. Grâce à ces combats le joueur accumulera de l’expérience qui améliorera ses statistiques et lui permettra d’acquérir un meilleur équipement. Lors des déplacements à l’intérieur du donjon, le joueur pourra également interagir avec certains objets qui lui seront utiles lors de son périple. Ces items peuvent être de différents types: une potion pour de la vie supplémentaire, de la régénération de mana, un bonus d'attaque etc.
+Enfin un système de sauvegarde qui permet au joueur de reprendre plus tard, au même point que lorsqu’il a quitté le jeu.
+
+\subsubsection{Notions et terminologies de base}
+\begin{itemize}
+    \item \textbf{Map:} la map est un des éléments principaux d’un jeu. Elle s’agit de l’environnement dans lequel le joueur va pouvoir évoluer lors de son expérience. Elle doit être correctement mise en place, pas de bug graphique, pas de blocage, vide. Elle doit être stable et fiable pour permettre au joueur une immersion totale.
+    
+    \item \textbf{Donjon :} il s’agit d’un lieu clos dans lequel le joueur doit se déplacer. Ce lieu est une succession de salle et de couloir. Chacune de ces salles et couloirs proposent au joueur de suivre une logique qui peut prendre plusieurs formes. Le joueur va devoir, par exemple, résoudre une énigme qui lui permettra de continuer son aventure ou tout simplement une suite d’ennemis à terrasser. Le parcours de ces donjons peut également être chronométré ou même piégé. Dans ce projet le nombre de donjon sera de 3.
+    
+    \item \textbf{Temps réel:} En informatique, un système en temps réel est une application ou plus généralement un système pour lequel le respect des contraintes temporelles dans l'exécution des traitements est aussi important que le résultat de ces traitements. Ainsi, dans ce projet, le joueur devra pouvoir interagir avec tous les éléments lui permettant le parcours optimal du donjon comme les collectables, les trésors, les récompenses, les ennemis à n’importe quel instant de la partie.
+    
+    \item \textbf{Caméra :} la caméra est l’élément qui permet au joueur de visualiser dans quel environnement il se meut. Il est nécessaire que celle-ci soit gérable par le joueur si nécessaire ou alors qu’elle reste fixe par rapport au personnage, cela dépend du type de \textit{gameplay} du jeu. Dans ce type de RPG nous avons choisi une caméra fixe par rapport au joueur. Cependant le personnage sera entouré d’un « brouillard de guerre » et le chemin visible sera devant lui avec un certain angle.
+    
+    \item \textbf{Brouillard de guerre :} le brouillard de guerre est un ajout dans le \textit{gameplay}. Il permet de réduire le champ de vision du joueur afin d’améliorer le côté stratégique du jeu. Le joueur aura la vision sur un certain angle en fonction de la position dans laquelle il se trouve.
+    
+    \item \textbf{Déplacements :} dans ce type de jeu il est nécessaire de faire déplacer son personnage afin de réaliser les actions demandées, s’occuper des ennemis… Ces déplacements devront être exécutés instantanément et précisément. Ils seront gérés par les inputs « classiques » z pour aller en haut, q pour aller à gauche, d pour aller à droite et s pour aller en bas.
+    
+    \item \textbf{IA :} «\textit{ Intelligence Artificielle }» élément principal qui permet à l’utilisateur d’avoir l’impression de jouer contre un ennemi qui est capable de réagir aux actions du joueur. Les ennemis seront capables de sortir d’une cachette à un moment donné, se diriger vers l’ennemi, suivre un « pattern »* prédéfini.
+        
+    \item \textbf{Classe du personnage :} lors du début d’un jeu tel qu’un RPG, on laisse au joueur la possibilité de choisir la manière dont il souhaite commencer son aventure, c’est-à-dire qu’ici il aura la possibilité d’en choisir une parmi 3 : force, intelligence, agilité. Ce choix influera respectivement sur les points de vie, la quantité de mana et enfin la probabilité d’esquiver une attaque.
+        
+    \item \textbf{Ciblage :} le ciblage dans un jeu va être un point crucial dans le ressenti du jeu. En effet celui-ci est la représentation d’un mouvement effectué par le joueur sur son personnage afin qu’il lui soit possible de réaliser certaines actions comme taper un ennemi, ouvrir une porte, récupérer une récompense… Ici il s’agit d’un RPG dont les mécaniques de jeu sont plus importantes que dans un FPS par exemple. C’est pourquoi nous avons opté pour un ciblage automatique. Le joueur devra « simplement » cliquer sur l’ennemi et son personnage attaquera dessus.
+        
+    \item \textbf{Habilités :} les habilités d’un personnage sont comme des capacités/pouvoirs que le personnage est capable de lancer mais pas nécessairement, elles peuvent aussi être passives. Elles sont propres à chaque classe de personnage par exemple un personnage de type voleur pourra faire une esquive en appuyant sur la touche liée à cette habilité ou encore un personnage de type soigneur aura un certain montant de soin toutes les X secondes. Elles sont nécessaires à la diversité du gameplay mais aussi du jeu, car sans équilibre certains donjons seront impossibles à finir. Elles devront respecter un temps d’utilisation mais aussi un temps de recharge. Elles pourront aussi être soumises à des états comme le « silence » qui empêche l’habilité d’être lancée.
+        
+    \item \textbf{Quêtes \& annexes:} le système de quête est empirique aux jeux vidéo. En effet, il permet aux joueurs de suivre une trame linéaire ou non, dépendamment des choix des développeurs. Ces quêtes sont le jeu. Elles sont le scénario, le moyen de progression (donne accès à la suite de la quête si l’étape d’avant a été achevé), un moyen de gestion (blocage des quêtes si le niveau du joueur n’est pas assez élevé)… Ici le joueur devra parcourir 3 donjons, ces 3 donjons seront accessibles au fur et à mesure par l’intermédiaire de quêtes successives. Elles devront lui expliquer pourquoi le joueur se trouve ici, ce qu’il doit faire, comment y parvenir sous forme de liste.
+    Les quêtes secondaires devront quant à elles aider le joueur c’est-à-dire qu’elles le pousseront à réaliser certaines actions pour permettre au joueur de gagner plus de gold, xp, pièces d’armures, armements.
+        
+    \item \textbf{Sauvegarde :} un système de sauvegarde permet au joueur de reprendre à n’importe quel moment et de n’importe quel endroit où il s’est arrêté. Le fichier de sauvegarde garde en mémoire l’état des différentes fonctions en cours lorsque le joueur décide de quitter le jeu. Elle permet également de recharger à un point antérieure si le jeu subit un problème technique.
+        
+\end{itemize}
+
+\subsubsection{Contraintes et limitations connues}
+
+    \paragraph{}Tout d’abord, examinons ce qui sera primordial pour ce type de jeu, c'est-à-dire un univers vaste où toutes les actions se déroulent en temps réel. Voici donc les 2 principales sources de problèmes: la capacité du jeu à afficher les éléments qui le composent sans saccade et gérer en temps réel toutes les actions du joueur et des ennemis.
+    
+    Pour pallier ces limitations différents choix ont été fait en amont du développement. Pour commencer, nous avons opté pour la diminution de la résolution des images. En effet, lorsque les images/asset étaient de trop haute résolution, la consommation de RAM devenait trop importante. D'un point de vue utilisateur, sans problème d'ordinateur, ce choix peut paraître décevant mais de l'autre côté, on se doit d'optimiser la compatibilité. Il en va de même pour les différents effets qui servent à embellir le jeu et son expérience utilisateur, trop et l'utilisateur verra des ralentissements, pas assez et l'expérience du joueur sera détériorée. Pour gagner encore des performances le nombres d'ennemis a été choisi de telle sorte qu'il n'y ait pas de ralentissement. Pour finir sur les limitations, nous parlerons de l'IA. Ici, il ne s'agit pas d'une limitation matérielle mais de temps car pour définir une IA réaliste il aurai fallut s'orienter vers du développement A* mais reste une piste d'amélioration que nous verrons plus tard dans ce rapport.
+    
+
+\paragraph{} Outils de développement:
+\begin{enumerate}
+\item Java (language de programmation)
+\item Intellij (JetBrains)
+\item Latex (rapport)
+\end{enumerate}
+
+\subsection{Fonctionnalités attendues du projet}
+\label{sec:spec2}
+
+\paragraph{Fonctionnalités} Fonctionnalités du programme:
+\begin{itemize}
+\item Construction de donjons (3 maps).
+\item Choix parmi 3 héros avec des habilités et statistiques différentes.
+\item Élaboration de menu. Un pour la sélection des personnages, des donjons et paramètres.
+\item Récupération des "\textit{inputs}*". Pouvoir récupérer les saisies du claviers et de la souris de l'utilisateur pour implémenter des actions en jeu comme l'attaque ou les déplacements. 
+\item Affichage en temps réel des différentes animations et actions du joueur ou de l'ennemi. 
+\item Sauvegarder l'état du jeu à la fermeture du jeu.
+\item Gestionnaire d'équipement. Pouvoir changer son équipement, à tout moment, en fonction de sa progression dans le jeu
+\item Système de progression (level et monnaie).
+\item Système de magasin permettant à l'utilisateur de progresser en fonction de la monnaie récupérée.
+\end{itemize}
+
+
+
+

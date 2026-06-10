@@ -1,0 +1,90 @@
+\newpage
+\section{Manuel utilisateur}
+Dans cette partie, nous détaillerons pas à pas le fonctionnement du jeux d'un point de vue utilisateur.
+\label{sec:manuel}
+
+\subsection{Touches}
+\paragraph{}Cette partie nous montres les touches principales du personnage que l'utilisateur devra contrôler.
+\fig{images/manuel/touches.png}{15cm}{5cm}{Touches de base}{Touches}
+
+\subsection{Sélection des personnage}
+\paragraph{}Représentation de la sélection des personnages.
+
+\fig{images/manuel/selectionlegend.png}{16cm}{9cm}{Sélection des personnages}{Perso sélection}
+
+\begin{itemize}
+\paragraph{}
+\item \textbf{1:} Sélection du personage "Tank".
+\item \textbf{2:} Sélection du personage "Assassin".
+\item \textbf{3:} Sélection du personage "Fighter".
+\end{itemize}
+\pagebreak
+
+\subsection{Sélection du donjon}
+\paragraph{}Représentation de la sélection des donjons, dont voici le code couleur: blanc - le niveau du joueur est égal ou supérieur au niveau conseillé pour compléter le donjon, orange - donjon accessible mais déconseillé car le niveau du joueur est faible par rapport a celui qui est conseillé, rouge - donjon bloqué jusqu'à ce que les donjons précédants soient complété et vert - donjon terminé au moins une fois.
+\fig{images/manuel/donjonslegend.png}{16cm}{9cm}{Sélection des donjons}{Donjon sélection}
+\begin{itemize}
+    \item \textbf{1:} Affichage du niveau et des golds du joueur.
+    \item \textbf{2:} Sélectionner le donjon numéro 1. 
+    \item \textbf{3:} Sélectionner le donjon numéro 2.
+    \item \textbf{4:} Sélectionner le donjon numéro 3 (Boss).
+    \item \textbf{5:} Accès à l'inventaire du joueur.
+    \item \textbf{6:} Accès au magasin.
+\end{itemize}
+
+\pagebreak
+\subsection{Inventaire}
+\paragraph{}Ici, nous verrons comment le joueur va pouvoir utiliser le système d'inventaire ainsi que les fonctionnalités qui y sont présentes. Les items achetés ou gagnés lors des donjons seront stockés ici. Le joueur aura alors la possibilité de comparer les statistiques de ses armures et en équiper de meilleur. Il est possible de se servir de l'inventaire aussi bien dans un donjon que dans le menu de sélection de donjons. Si l'on ouvre l'inventaire dans un donjon, le jeu ne sera pas mis en pause. Si aucun équipement n'est sélectionné, la zone (3) affiche des informations sur la signification des statistiques et leur type (e.g: Chance de critique est affiché en pourcentage) ainsi que les statistiques que chaque type d'équipement peux influencer (e.g: L'arme ne change que les attributs "\textit{Power}", "\textit{Critical Chance}" et "\textit{Critical Damage}"). L'objet actuellement sélectionné est caractérisé par une bordure rouge, si l'on souhaite équiper l'équipement actuellement sélectionnée il suffit d'utiliser le buttons "\textit{Equip Selected}" (9). 
+
+\fig{images/manuel/inventlegend.png}{16cm}{9cm}{Présentation de l'inventaire}{Inventaire}
+\begin{itemize}
+\item \textbf{1:} statistiques du personnage et son équipement.
+    \item \textbf{2:} message d'environnement au joueur.
+    \item \textbf{3:} statistiques de l'item sélectionné.
+    \item \textbf{4:} bonus affectés au personnage.
+    \item \textbf{5:} items équipés.
+    \item \textbf{6:} comparaison des bonus entre l'item équipé et l'item sélectionné.
+    \item \textbf{7:} retour à la page précédente.
+    \item \textbf{8:} liste des items de l'inventaire du joueur.
+    \item \textbf{9:} équiper l'item sélectionné..
+\end{itemize}
+\pagebreak
+\subsection{Magasin}
+\paragraph{}Cette section nous montre l'utilisation du magasin et son fonctionnement. Le magasin est accessible seulement dans le menu de sélection des donjons. Le magasin permet au joueur de s'acheter un meilleur équipement grâce aux golds accumulés lors de sa progression. Les équipements générés sont basés sur le niveau du joueur. Plus le niveau du joueur est élevé plus il a de chance d'avoir des équipements d'une plus haute rareté. Le magasin implémente un temps d'actualisation de deux minutes. Toutes les deux minutes le magasin génère de nouveaux équipements basés sur le niveau du joueur même si le magasin est ouvert. Le coût de chaque équipement est directement lié à sa rareté et le nombre d'attributs que l'équipement en question affecte. La comparaison affichée sur chaque équipement sélectionné est directement liée à l'équipement courant équipé dans l'inventaire.
+\fig{images/manuel/shoplegende.png}{16cm}{9cm}{Présentation du magasin}{Magasin}
+\begin{itemize}
+    \item \textbf{1:} monnaie que le joueur a en sa possession.
+    \item \textbf{2:} statistiques de l'item sélectionné.
+    \item \textbf{3:} items proposés par le marchand.
+    \item \textbf{4:} temps avant que les items du marchand ne soient actualisés.
+    \item \textbf{5:} item sélectionné.
+    \item \textbf{6:} items non sélectionnés.
+    \item \textbf{7:} retour à la page précédente.
+    \item \textbf{8:} acheter l'item sélectionné si les ressources sont suffisantes.
+    \item \textbf{9:} barre d'état qui signale la validité de l'action réalisée.
+\end{itemize}
+\pagebreak
+\subsection{Interface en jeu}
+\paragraph{}Dans cette section, nous montrons au joueur ce qu'il verra en jeu ainsi que la localisation des informations qui lui sont utiles. Dans les donjons, la position de la souris est caractérisée par une icône d'un livre enchanté, celle-ci sert a diriger les attaques du héros. Lorsqu'on survole une icône situé a la zone (8) une petite fenêtre s'affiche avec la description de l'habilitée en question et son animation.
+\fig{images/manuel/interfacelegend.png}{16cm}{9cm}{Présentation du magasin}{Interface}
+\begin{itemize}
+    \item \textbf{1:} Affichage du niveau et des golds du joueur.
+    \item \textbf{2:} Message d'interaction avec les éléments de la map.
+    \item \textbf{3:} Barre de vie et niveau de l'ennemi.
+    \item \textbf{4:} Projectiles ennemi.
+    \item \textbf{5:} Item récupérable par le joueur.
+    \item \textbf{6:} Description de l'habilitée du personnage au sur-vol de la souris.
+    \item \textbf{7:} barre de vie et de mana du joueur.
+    \item \textbf{8:} Habilitées liées au personnages et leur temps de chargement.
+\end{itemize}
+\pagebreak
+\subsection{Paramètres}
+\paragraph{}Fenêtre d'affichage des options. ce menu est accessible partout en appuyant sur la touche "\textit{ESC}". L'option \textit{RESTART} ne fonctionne que lorsqu'on exécute le programme depuis ça version exécutable (fichier .jar).
+\fig{images/manuel/esclegend.png}{16cm}{9cm}{Présentation du magasin}{Interface}
+\begin{itemize}
+    \item \textbf{1:} Sauvegarde l'état actuel du jeu.
+    \item \textbf{2:} Réinitialise le jeu.
+    \item \textbf{3:} Relance le jeu (uniquement en .jar).
+    \item \textbf{4:} Ferme le jeu.
+
+\end{itemize}

@@ -1,0 +1,123 @@
+\newpage
+\section{Conception et réalisation du projet}
+\label{sec:impl}
+
+\subsection{Architecture globale du logiciel}
+
+\paragraph{}Dans cette partie, nous verrons la manière dont a été organisé le jeu dans sa conception. Elle s'organisera en 3 points:
+\begin{enumerate}
+\item Conceptions des classes de données
+\item Conceptions des traitements (processing)
+\item Conceptions de l'IHM (Interface Homme Machine)
+\end{enumerate}
+
+
+\paragraph{} La figure \ref{fig:diag}, représente les classes globales du RPG qui seront détaillées dans les sections suivantes et qui ont pu être regroupées comme suit:
+
+%\begin{figure}
+%\centering
+%\includegraphics[width=10cm, height=10cm]{images/DiagrammeGeneral.png}
+%\caption{Diagramme générale du RPG}
+%\label{fig:modele}
+%\end{figure}
+
+\fig{images/classgrp.jpg}{10cm}{10cm}{Diagramme générale du RPG}{diag}
+\paragraph{Légende:} \begin{itemize}
+    \item Vert: classes de données
+    \item Bleu: classes de traitements
+    \item Jaune: IHM
+\end{itemize}
+
+\paragraph{}Voici un tableau qui regroupe ces classes et qui explique leur fonctionnement global:
+\begin{center}
+\begin{tabular}{|c|c|}
+    \hline
+    \textbf{Game Manager} & Contrôle la manière dont le jeu se déroule \\
+    \hline
+    \textbf{Ability System} & Permet de rajouter des attributs à des entités comme le joueur \\
+    \hline
+    \textbf{Map} & Permet la représentation de la map à l'écran \\
+    \hline
+    \textbf{UI} & Gère l'interface du jeu \\
+    \hline
+    \textbf{Entities Logic} & Permet de représenter toute entité dans le jeu \\
+    \hline
+    \textbf{Save System} & Enregistre la progression du joueur \\
+    \hline
+\end{tabular}
+\end{center}
+
+\subsection{Conception des classes de données}
+
+\paragraph{} Pour commencer, les classes de données qui s'occupent de la map et qui vont pouvoir donner une représentation visuelle des différents donjons:
+
+\fig{images/MAP.jpg}{8cm}{7cm}{Class MAP}{map}
+
+\paragraph{}Ce paquet de class est composé de 3 class qui sont les suivantes:
+\begin{itemize}
+    \item \textbf{Map Tile Manager:} Cette class est en de charge gérer et générer les différentes couches de la map à partir d'un fichier XML. Ce fichier XML est la représentation de la map que nous avons créé grâce au logiciel Tiled.
+    \item \textbf{Map Tile Layer:} Avec les données fournies par \textbf{Map Tile Manager} qu'elle interprète, elle construit une liste de block qui sera utilisée par \textbf{Map Block}.
+    \item \textbf{Map Block:} Cette class permet, grâce aux méthodes RENDER et ISCOLLISIONBLOCK, de nous communiquer l'information pour savoir s'il s'agit d'un block qui va interagir avec les entités ou non.
+\end{itemize}
+En suite, nous avons les class de données qui appartiennent à d'autre groupes:
+\begin{itemize}
+    \item \textbf{Ability System:}
+        \begin{itemize}
+            \item \textbf{Attribute Set:} Regroupe un ensemble de diverses attribues tels que la vie, le mana, l'armure...
+            \item \textbf{Tag Container:} Regroupe un ensemble de différents TAG. Ceux-ci sont des mots clefs qui sont donnés à un objet et permettent de savoir ce qu'il est et ce qu'il fait.
+        \end{itemize}
+    \item \textbf{Entities Logic:}
+        \begin{itemize}
+            \item \textbf{Actor:} contient tous les éléments qui lui sont nécessaires à sa propre existence, comme un SpriteSheet pour qu'il soit visible, une classe animation pour qu'il puisse avoir l'air vivant et une classe de mouvement permettant de gérer son mouvement. L'acteur, peut aussi interpréter les différents \textit{inputs} comme le clavier pour communiquer aux différents composant tels que le mouvement, son nouvel état ou bien essayer d’activer une habilité à travers le ASC, mais encore d'écouter des changements dans différents composants comme le ASC. Quand un attribut est modifié, l'acteur lui appartenant est notifié avec AnimationNotify. 
+            Un AnimationNotify est un évènement produit lorsqu’une animation arrive à un certain point défini par un programmeur et est ensuite notifié à l'acteur à qui il appartient pour lui dire qu'à un instant T dans une animation X a été atteint (majoritairement utilisé dans les habilités).
+            \item \textbf{Sprite Sheet:} Charge un \textit{sprite sheet} depuis les ressources. Il contient une liste a 2 dimensions, chaque sous-liste contient toutes les \textit{frames} correspondant à une animation a un index. 
+        \end{itemize}
+    \item \textbf{Save System:}
+        \begin{itemize}
+            \item \textbf{Save Slot:} Il s'agit d'objets qui sert de \textit{serializeur} et qui contient les données à sauvegarder tel que l'état d'avancement de chaque donjon, les attributs du joueur ainsi 
+            que la classe choisie par l'utilisateur lors du premier lancement du jeu.
+        \end{itemize}
+    \item \textbf{Game Manager:}    
+        \begin{itemize}
+            \item \textbf{Game Manager:} gère comment les mondes (Gameinstance) travaillent. Il est capable de faire la transition entre différents mondes comme aller du Dungeon 1 au 2.
+        \end{itemize}
+\end{itemize}
+
+
+\subsection{Conception des traitements (processus)}
+
+\paragraph{} Les classes de traitements sont réparties sur 4 groupes:
+\begin{itemize}
+    \item \textbf{Ability System:}
+        \begin{itemize}
+            \item \textbf{Gameplay Effects:} Les GameplayEffects servent à manipuler les attributs de différentes façon, comme de façon temporaire ou instantané.
+            \item \textbf{Gameplay Abilities:} Contient la logique des habilités. Ils ajoutent des mécaniques de temps de recharge et coûts en ressources comme le mana par exemple.
+        \end{itemize}
+    \item \textbf{Entities Logic:}
+        \begin{itemize}
+            \item \textbf{Animation Sequence:} Gère les animations, c'est-à-dire que, l'animation se fait grâce à une boucle sur une liste d'images toutes les X ms (avec X une variable paramétrable). 
+            \item \textbf{Movement Component:} Gère le mouvement des entités en fonctions de certains \textit{inputs}; Pour le joueur c'est le clavier, pour les IA c'est en fonction du joueur humain lui-même.
+            \end{itemize}
+    \item \textbf{Save System:}
+        \begin{itemize}
+            \item \textbf{Data Saver:} Sert à sauvegarder l'état de certains composants du jeu en utilisant la méthode de \textit{serialization} de java. Il est aussi capable de recharger une sauvegarde existante.
+        \end{itemize}
+    \item \textbf{Game Instance:}
+        \begin{itemize}
+            \item \textbf{Game Instance:} : Instance de jeu, il gère toutes les propriétés de ce monde. Ces mondes peuvent se comporter comme une simple couche d'interface aussi avec l'aide du GameUICLass ce qui veut donc dire que nous pouvons superposer deux mondes sans détruire l'ancien et faire en sorte que l'un des mondes ne se comporte que comme une couche d'interface devant le monde actuel.
+        \end{itemize}   
+\end{itemize}
+\pagebreak
+\subsection{Conception de l'IHM graphique}
+
+\paragraph{} L'IHM graphique est très importante dans ce genre d'application. Dans notre cas elle repose sur les deux classes principales suivantes:
+
+\fig{images/UI.jpg}{8cm}{7cm}{IHM graphique}{IHM}
+
+\begin{itemize}
+    \item \textbf{UI:}
+    \begin{itemize}
+        \item \textbf{Game UI Class:} Class qui représente l'interface utilisateur par monde (crée une liste d'éléments qui seront rajoutés à l'écran par le monde).
+        \item \textbf{URPGPanel:} Fenêtre d'affichage du jeu
+    \end{itemize}
+\end{itemize}
